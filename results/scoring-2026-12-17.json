@@ -1,0 +1,55 @@
+{
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "candidates": 2048,
+  "dimension": 384,
+  "groups": 32,
+  "members": 16,
+  "setup_seconds": 0.08111738999999929,
+  "results": {
+    "scalar-verified": {
+      "seconds": 1.173008591000002,
+      "samples": [
+        1.173008591000002,
+        1.1755114059999983,
+        1.1655696379999974
+      ],
+      "max_abs_gain_error": 0.0,
+      "eligibility_mismatches": 0,
+      "acceptance_mismatches": 0
+    },
+    "direct-fast": {
+      "seconds": 0.048407619000002455,
+      "samples": [
+        0.05317464500000568,
+        0.048286760999999956,
+        0.048407619000002455
+      ],
+      "max_abs_gain_error": 2.2737367544323206e-13,
+      "eligibility_mismatches": 0,
+      "acceptance_mismatches": 0
+    },
+    "gram-fast": {
+      "seconds": 0.060374740000000315,
+      "samples": [
+        0.06989982099999992,
+        0.05942863199999948,
+        0.060374740000000315
+      ],
+      "max_abs_gain_error": 2.2737367544323206e-13,
+      "eligibility_mismatches": 0,
+      "acceptance_mismatches": 0
+    },
+    "direct-verified": {
+      "seconds": 1.1368871999999968,
+      "samples": [
+        1.1368871999999968,
+        0.9480590370000002,
+        1.228517740000001
+      ],
+      "max_abs_gain_error": 0.0,
+      "eligibility_mismatches": 0,
+      "acceptance_mismatches": 0
+    }
+  }
+}

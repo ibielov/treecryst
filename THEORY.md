@@ -1,0 +1,19 @@
+# Theory and implementation
+
+For an atomic set, CF = (N, L, Q), where N is count, L is the raw vector sum and Q is the sum of squared norms. For N > 0, dispersion = max(0, Q/N - dot(L,L)/N²); scatter = N × dispersion. Empty CFs contribute zero. The objective is the **sum of scatter over all affected existing groups**, including ancestors: the within-group sum of squares used by Ward's method, summed over the hierarchy. The (N, L, Q) cluster features are BIRCH's (Zhang, Ramakrishnan and Livny, SIGMOD 1996); graft and rotation moves follow PERCH and GRINCH (Kobren et al., KDD 2017; Monath et al., KDD 2019). See the README's prior-art section. It is not simply two-leaf scatter, not a semantic quality metric, and not a proof of global clustering optimality.
+
+A graft removes a subtree CF from each old ancestor and adds it to each projected ancestor. Exchange and rotation are simultaneous moves; their old and projected paths are both included. Shared ancestor deltas may cancel. A rotation swaps a group with its parent's group sibling. Movements of nested/overlapping subtrees are rejected because their raw contributions would not be independent. Immediate parent child sets are validated simultaneously; grafts are same-level, exchanges swap equal-category members of equal-depth parents, and rotations preserve homogeneous child types. Immutable movers cannot be moved. A leaf over the dispersion limit is accepted only if its dispersion improves by more than the policy tolerance. The strict gain threshold is caller-specified.
+
+For an affected row g and signed contributions s from mover raw sums X, the projected vector is L' = L_g + sX. Counts and squared-norm sums use the same signed additions. Squared norms can be evaluated as
+
+    ||L'||² = ||L_g||² + 2 s (X L_g) + s (X Xᵀ) sᵀ.
+
+The last term is essential for exchanges/rotations; adding independent graft gains is incorrect. `direct` sorts sparse effects by affected row and uses segmented reductions, followed by vectorized rowwise norms. `gram` uses `G @ X.T` and `X @ X.T` for unique groups/movers in a bounded page; only pairs that share an affected row contribute the cross terms. Dense global matrices are unnecessary. Both kernels use raw float64 sums, not normalized routing directions, and validate CF constraints. Neither backend is guaranteed faster for every candidate density.
+
+The scalar path retains ordered replacement and empty normalization with `math.fsum`. Floating-point summation order differs from BLAS. The fast path is opt-in and explicitly approximate; no certified exclusion bound has yet been implemented. Exact mode returns scalar results even when a batch backend is run. The benchmark compares all candidate decisions, not merely a winning score. Use exact mode for correctness-critical work. A future certified numerical filter could avoid most scalar work while retaining exact decision guarantees; it requires justified error bounds rather than an arbitrary top-K shortlist.
+
+The package only scores and plans in-memory local repair. It does not own candidate routing, data collection, database locks, revision pins, audit, persistence, or scheduling. An integration should collect bounded complete dependency scopes in bulk, build CF and topology arrays once per immutable snapshot, score pages locally, and publish only an exact verified proposal through its existing transactional mutation boundary. Unloaded data must not be treated as empty groups. No remote reads should occur inside the numerical kernel. The standalone `Hierarchy.apply` is for in-memory experiments; a database adapter must validate source versions and structural dependencies separately.
+
+## Alternative hierarchical objective
+
+The experimental binary-tree energy engine is documented separately in [ENERGY.md](ENERGY.md). It does not change the existing scatter objective or low-level projection contract.

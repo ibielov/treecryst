@@ -1,0 +1,4 @@
+include LICENSE README.md THEORY.md ENERGY.md INTEGRATION.md CHANGELOG.md
+include test_scatter.py test_energy.py test_frontier.py
+recursive-include benchmarks *.py *.md
+recursive-include results *.json *.md

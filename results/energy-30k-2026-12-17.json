@@ -1,0 +1,44 @@
+{
+  "size": 30000,
+  "dimension": 384,
+  "setup_seconds": 0.24610960399999726,
+  "initial_energy": 4498630913722.207,
+  "seconds": 0.2980379870000007,
+  "energy": 4496470037977.137,
+  "energy_drop": 2160875745.0703125,
+  "regions": 64,
+  "pairs": 28854,
+  "max_frontier": 16,
+  "trace": [
+    {
+      "regions": 32,
+      "tested": 174,
+      "pairs": 10181,
+      "frontier": 16,
+      "gain": 1989650134.4733315,
+      "net_gain": 1989650130.9133313,
+      "ascents": 8,
+      "seeds": 18980,
+      "rewired_edges": 236,
+      "moved_mass": 168816,
+      "seed_rows_scored": 29998,
+      "updated_rows": 176,
+      "copied_sum_rows": 735
+    },
+    {
+      "regions": 32,
+      "tested": 205,
+      "pairs": 18673,
+      "frontier": 16,
+      "gain": 171225610.5970083,
+      "net_gain": 171225606.2170083,
+      "ascents": 12,
+      "seeds": 18934,
+      "rewired_edges": 290,
+      "moved_mass": 424208,
+      "seed_rows_scored": 352,
+      "updated_rows": 204,
+      "copied_sum_rows": 991
+    }
+  ]
+}
