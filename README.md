@@ -2,15 +2,15 @@
 
 **Bounded, verified local repair of hierarchical clustering trees.** A standalone NumPy library that improves an existing hierarchy instead of rebuilding it. The primary engine lowers Dasgupta's cost (2016), with shifted-cosine similarity, through bounded local recombination over BIRCH-style cluster features, and verifies every change before publishing it. The objective, the cluster features and the graft/rotation moves come from prior work (see [Prior art and attribution](#prior-art-and-attribution)); the bounded recombination engine is this package's contribution. The earlier scatter-based, GRINCH-inspired experiments remain available as reference APIs, not the primary algorithm. The name refers to recrystallization, used as a metaphor only: there is no physical or Potts model inside.
 
-Install locally: `pip install ./public/treecryst` (repository root). No PyPI release yet.
+Install: `pip install treecryst`.
 
-For integration with nonbinary CF hierarchies, use the bounded sibling-cut API described in [INTEGRATION.md](INTEGRATION.md). The binary `EnergyTree` engine remains available for standalone construction and adaptive relaxation.
+For integration with nonbinary CF hierarchies, use the bounded sibling-cut API described in [INTEGRATION.md](https://github.com/ibielov/treecryst/blob/main/INTEGRATION.md). The binary `EnergyTree` engine remains available for standalone construction and adaptive relaxation.
 
 ## Reference scatter engine and existing API
 
 NumPy-only batched CF scoring and local hierarchy repair. Inspired by GRINCH-style grafts, exchanges and rotations; this is **not** a reproduction of the published GRINCH algorithm, a streaming insertion algorithm, or a drop-in replacement for another clustering package. It operates on an existing hierarchy and optimizes the sum of within-group scatter over affected ancestors.
 
-Python >=3.10, NumPy >=1.24. From this directory: `pip install .`. Depends only on NumPy. This is an alpha release candidate, not yet published to PyPI.
+Python >=3.10, NumPy >=1.24. From this directory: `pip install .`. Depends only on NumPy. Alpha: the API may change before 1.0.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ exact = score_projections(tree.cf, plans, method='gram', verify=True)
 
 `verify=True` (default) returns reference scores for every alternative after running the selected batch kernel; it does **not** promise a speedup. Use `method='scalar'` to avoid shadow work when exact scoring is required. `verify=False` opts into floating-point approximate eligibility and ranking; there is no certified error bound. Intermediate empty statistics and detected numerical problems fall back to scalar. `Hierarchy.search(verify=False)` scalar-verifies every approximately eligible improving contender, but can miss a contender rejected by approximate arithmetic; its `exact` flag is false. `apply` validates the move and recomputed objective before returning a new snapshot. It does not certify that a partial search found the best move. Do not publish a partial result as convergence; `complete=False` means the candidate budget was exhausted. Completion is relative to the supplied candidate set, not a global optimum.
 
-`batch_size` and `max_bytes` bound numerical scratch per page (not total process RSS or the input/output arrays); an individually oversized projection raises. `max_evaluations` bounds unique move signatures including structural rejections. There is no wall-clock cancellation or durable continuation in this standalone package. Use an external scheduler and revalidate snapshots before publishing to a mutable store. See [THEORY.md](THEORY.md) for derivation and limitations.
+`batch_size` and `max_bytes` bound numerical scratch per page (not total process RSS or the input/output arrays); an individually oversized projection raises. `max_evaluations` bounds unique move signatures including structural rejections. There is no wall-clock cancellation or durable continuation in this standalone package. Use an external scheduler and revalidate snapshots before publishing to a mutable store. See [THEORY.md](https://github.com/ibielov/treecryst/blob/main/THEORY.md) for derivation and limitations.
 
 ## Validation and benchmarking
 
@@ -56,13 +56,13 @@ python -m unittest test_scatter -v
 OPENBLAS_NUM_THREADS=1 python benchmarks/bench_scoring.py --count 2048
 ```
 
-The benchmark compares identical plans against the scalar reference, reports setup and scoring separately, includes verified scoring overhead, and reports numeric and acceptance differences. Set BLAS thread limits before importing NumPy, especially when using multiple processes. No end-to-end database or WordNet speedup is implied by local kernel timing.
+The benchmark compares identical plans against the scalar reference, reports setup and scoring separately, includes verified scoring overhead, and reports numeric and acceptance differences. Set BLAS thread limits before importing NumPy, especially when using multiple processes. Local kernel timing does not imply an end-to-end application speedup.
 
 ## Prior art and attribution
 
 TreeCryst combines published ideas. None of the following is claimed as new here:
 
-- **Objective.** The energy in [ENERGY.md](ENERGY.md) is Dasgupta's cost function: the sum over pairs of their similarity times the number of leaves under their lowest common ancestor. S. Dasgupta, *A cost function for similarity-based hierarchical clustering*, STOC 2016 ([arXiv:1510.05043](https://arxiv.org/abs/1510.05043)). The similarity used here is shifted cosine, (1 + cos)/2. The local rotation gain follows from the same cost.
+- **Objective.** The energy in [ENERGY.md](https://github.com/ibielov/treecryst/blob/main/ENERGY.md) is Dasgupta's cost function: the sum over pairs of their similarity times the number of leaves under their lowest common ancestor. S. Dasgupta, *A cost function for similarity-based hierarchical clustering*, STOC 2016 ([arXiv:1510.05043](https://arxiv.org/abs/1510.05043)). The similarity used here is shifted cosine, (1 + cos)/2. The local rotation gain follows from the same cost.
 - **Tree moves.** Rotations to repair an incrementally built tree come from PERCH: A. Kobren, N. Monath, A. Krishnamurthy, A. McCallum, *A Hierarchical Algorithm for Extreme Clustering*, KDD 2017 ([arXiv:1704.01858](https://arxiv.org/abs/1704.01858)). Grafts and rotations under general linkage come from GRINCH: N. Monath, A. Kobren, A. Krishnamurthy, M. Glass, A. McCallum, *Scalable Hierarchical Clustering with Tree Grafting*, KDD 2019 ([doi:10.1145/3292500.3330929](https://doi.org/10.1145/3292500.3330929)). This package is not a reproduction of either algorithm.
 - **Cluster features.** The (N, L, Q) sufficient statistics come from BIRCH: T. Zhang, R. Ramakrishnan, M. Livny, *BIRCH: An Efficient Data Clustering Method for Very Large Databases*, SIGMOD 1996.
 - **Proposal generator.** Reciprocal-nearest-neighbor agglomeration with average or Ward linkage is a classical technique (see F. Murtagh, *A survey of recent advances in hierarchical clustering algorithms*, The Computer Journal, 1983). The scatter objective of the reference API is the within-group sum of squares used by Ward's method.
@@ -73,7 +73,7 @@ No third-party source code is included. The GRINCH comparison benchmark loads th
 
 License: Apache-2.0, matching the sibling batched-birch project.
 
-For matched full repair, dendrogram purity, and a pinned comparison against the original authors' GRINCH, see [benchmarks/REPRODUCING.md](benchmarks/REPRODUCING.md). A reference run with all results and caveats is in [results/RESULTS.md](results/RESULTS.md).
+For matched full repair, dendrogram purity, and a pinned comparison against the original authors' GRINCH, see [benchmarks/REPRODUCING.md](https://github.com/ibielov/treecryst/blob/main/benchmarks/REPRODUCING.md). A reference run with all results and caveats is in [results/RESULTS.md](https://github.com/ibielov/treecryst/blob/main/results/RESULTS.md).
 
 ## Experimental energy-driven hierarchy relaxation
 
@@ -92,6 +92,6 @@ for _ in range(24):
     tree = result.tree
 ```
 
-Alternatively supply the existing binary tree as `EnergyTree(vectors, children)`: leaves are rows 0..N-1, children row j describes internal node N+j. Input vectors are unit normalized; zero or nonfinite vectors are refused. The existing `Hierarchy` API remains unchanged. See [ENERGY.md](ENERGY.md) for the derivation, scope semantics, complexity and limitations. No claim of equivalence with the original GRINCH algorithm.
+Alternatively supply the existing binary tree as `EnergyTree(vectors, children)`: leaves are rows 0..N-1, children row j describes internal node N+j. Input vectors are unit normalized; zero or nonfinite vectors are refused. The existing `Hierarchy` API remains unchanged. See [ENERGY.md](https://github.com/ibielov/treecryst/blob/main/ENERGY.md) for the derivation, scope semantics, complexity and limitations. No claim of equivalence with the original GRINCH algorithm.
 
 The relaxation engine now caches rotation priorities and publishes only affected CF rows. `Relaxation.seed_rows_scored`, `updated_rows`, and `copied_sum_rows` distinguish numerical work from copy-on-write page cost. The original snapshot remains immutable; dense `sum` and traversal arrays are computed lazily when requested.

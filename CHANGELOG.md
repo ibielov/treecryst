@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-17)
 
 - Documentation: prior-art and attribution section (Dasgupta's cost, PERCH, GRINCH, BIRCH cluster features, reciprocal-nearest-neighbor agglomeration); claims reworded to describe the bounded repair engine as the contribution. Benchmark results recorded in `results/`.
 
