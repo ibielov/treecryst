@@ -17,6 +17,7 @@ classifiers = ["Development Status :: 3 - Alpha", "Intended Audience :: Science/
 [project.urls]
 Repository = "https://github.com/ibielov/treecryst"
 Issues = "https://github.com/ibielov/treecryst/issues"
+Changelog = "https://github.com/ibielov/treecryst/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 bench = ["scikit-learn", "scipy", "threadpoolctl", "absl-py", "tqdm"]
